@@ -4,7 +4,7 @@
     <div class="card">
         <div class="card-header">Edit Kategori</div>
         <div class="card-body">
-            <form action="{{ route('products.update', ['id' => $product->id]) }}" method="POST">
+            <form action="{{ route('categories.update', $category->id) }}" method="POST">
                 @csrf
                 @method('PUT')
 
