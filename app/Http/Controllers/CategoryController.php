@@ -7,6 +7,14 @@ use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
+    public function __construct()
+    {
+        // Hanya admin yang boleh tambah, ubah, dan hapus data
+        $this->middleware('role:admin')->only([
+            'create', 'store', 'edit', 'update', 'destroy'
+        ]);
+    }
+
     // READ: Menampilkan semua kategori
     public function index()
     {
